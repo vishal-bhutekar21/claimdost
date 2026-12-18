@@ -375,14 +375,17 @@ h1, h2, h3, p, label, span, div {{
   box-shadow: {PAL['shadow']} !important;
 }}
 /* Rounded Inputs, Selectboxes & Steppers */
-[data-testid="stSelectbox"] [data-baseweb="select"] > div {{
+[data-testid="stSelectbox"] > div,
+[data-testid="stSelectbox"] [data-baseweb="select"],
+[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stSelectbox"] [data-baseweb="select"] > div > div,
+[data-testid="stSelectbox"] [data-baseweb="select"] > div > div:last-child {{
   background: {PAL['glass_strong']} !important;
   background-color: {PAL['glass_strong']} !important;
   color: {PAL['text']} !important;
-  border: 1px solid {PAL['border']} !important;
+  border-color: {PAL['border']} !important;
   border-radius: 14px !important;
 }}
-[data-testid="stSelectbox"] [data-baseweb="select"] div,
 [data-testid="stSelectbox"] [data-baseweb="select"] span,
 [data-testid="stSelectbox"] [data-baseweb="select"] input {{
   background: transparent !important;
@@ -392,6 +395,7 @@ h1, h2, h3, p, label, span, div {{
 [data-testid="stSelectbox"] [data-baseweb="select"] svg {{
   fill: {PAL['text']} !important;
   color: {PAL['text']} !important;
+  background: transparent !important;
 }}
 [data-baseweb="popover"] ul {{
   background: {PAL['glass_strong']} !important;
