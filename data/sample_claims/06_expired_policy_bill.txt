@@ -1,0 +1,8 @@
+RUBY HALL CLINIC - INPATIENT BILL
+Policy ID: POL-HLTH-1003
+Patient: Rohan Verma
+Phone: 9890011223
+Hospital: Ruby Hall Clinic
+Incident Date: 2026-08-14
+Diagnosis: Acute viral fever hospitalization
+Total Claimed Amount: INR 12000
