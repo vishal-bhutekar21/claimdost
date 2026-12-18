@@ -43,53 +43,55 @@ theme_mode: str = st.session_state["theme"]
 THEMES: dict[str, dict[str, str]] = {
     "light": {
         "bg_css": (
-            "radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.10), transparent 38%), "
-            "radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.08), transparent 36%), "
-            "linear-gradient(180deg, #F9FBFF 0%, #F1F5FC 100%)"
+            "radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.08), transparent 40%), "
+            "radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.06), transparent 36%), "
+            "linear-gradient(180deg, #FAFCFB 0%, #F2F5F4 100%)"
         ),
-        "bg_solid": "#F6F8FD",
-        "glass": "rgba(255, 255, 255, 0.80)",
-        "glass_strong": "rgba(255, 255, 255, 0.94)",
-        "surface": "rgba(241, 245, 249, 0.85)",
-        "border": "rgba(203, 213, 225, 0.75)",
-        "border_glass": "rgba(255, 255, 255, 0.9)",
-        "text": "#0F172A",
-        "muted": "#64748B",
-        "accent": "#4F46E5",
-        "accent_hover": "#4338CA",
-        "accent_soft": "rgba(79, 70, 229, 0.10)",
+        "bg_solid": "#F8FAF9",
+        "glass": "rgba(255, 255, 255, 0.84)",
+        "glass_strong": "#FFFFFF",
+        "surface": "rgba(244, 244, 245, 0.88)",
+        "border": "#D4D4D8",
+        "border_glass": "rgba(255, 255, 255, 0.94)",
+        "text": "#18181B",
+        "muted": "#71717A",
+        "accent": "#059669",
+        "accent_hover": "#047857",
+        "accent_end": "#0D9488",
+        "accent_soft": "rgba(5, 150, 105, 0.10)",
         "success": "#059669",
-        "success_bg": "rgba(236, 253, 245, 0.88)",
+        "success_bg": "rgba(236, 253, 245, 0.90)",
         "warning": "#D97706",
-        "warning_bg": "rgba(255, 251, 235, 0.90)",
+        "warning_bg": "rgba(255, 251, 235, 0.92)",
         "danger": "#DC2626",
-        "danger_bg": "rgba(254, 242, 242, 0.90)",
-        "shadow": "0 8px 32px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
+        "danger_bg": "rgba(254, 242, 242, 0.92)",
+        "shadow": "0 8px 30px rgba(24, 24, 27, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
     },
     "dark": {
         "bg_css": (
-            "radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.16), transparent 40%), "
-            "radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.10), transparent 36%), "
-            "linear-gradient(180deg, #090E1A 0%, #0F172A 100%)"
+            "radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.12), transparent 42%), "
+            "radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.07), transparent 36%), "
+            "linear-gradient(180deg, #09090B 0%, #111315 100%)"
         ),
-        "bg_solid": "#0B1120",
-        "glass": "rgba(17, 24, 39, 0.78)",
-        "glass_strong": "rgba(17, 24, 39, 0.94)",
-        "surface": "rgba(30, 41, 59, 0.78)",
-        "border": "rgba(51, 65, 85, 0.75)",
-        "border_glass": "rgba(71, 85, 105, 0.45)",
-        "text": "#F8FAFC",
-        "muted": "#94A3B8",
-        "accent": "#6366F1",
-        "accent_hover": "#4F46E5",
-        "accent_soft": "rgba(99, 102, 241, 0.18)",
+        "bg_solid": "#09090B",
+        "glass": "rgba(24, 24, 27, 0.80)",
+        "glass_strong": "#18181B",
+        "surface": "rgba(39, 39, 42, 0.80)",
+        "border": "#3F3F46",
+        "border_glass": "rgba(63, 63, 70, 0.55)",
+        "text": "#FAFAFA",
+        "muted": "#A1A1AA",
+        "accent": "#10B981",
+        "accent_hover": "#059669",
+        "accent_end": "#14B8A6",
+        "accent_soft": "rgba(16, 185, 129, 0.16)",
         "success": "#34D399",
         "success_bg": "rgba(16, 185, 129, 0.14)",
         "warning": "#FBBF24",
         "warning_bg": "rgba(245, 158, 11, 0.14)",
         "danger": "#F87171",
         "danger_bg": "rgba(239, 68, 68, 0.14)",
-        "shadow": "0 10px 34px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.06)",
+        "shadow": "0 10px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05)",
     },
 }
 
@@ -107,7 +109,7 @@ def _svg_img(svg_str: str, width: int, height: int, extra_style: str = "") -> st
 LOGO_SVG = _svg_img(
     f'<svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">'
     f'<defs><linearGradient id="g" x1="0" y1="0" x2="42" y2="42" gradientUnits="userSpaceOnUse">'
-    f'<stop stop-color="{PAL["accent"]}"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>'
+    f'<stop stop-color="{PAL["accent"]}"/><stop offset="1" stop-color="{PAL["accent_end"]}"/></linearGradient></defs>'
     f'<rect width="42" height="42" rx="14" fill="url(#g)"/>'
     f'<path d="M21 9.5L30 13.2V20.4C30 26.1 26.2 31 21 32.5C15.8 31 12 26.1 12 20.4V13.2L21 9.5Z" stroke="white" stroke-width="2.1" stroke-linejoin="round"/>'
     f'<path d="M16.8 21.1L19.6 24L25.4 18" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -327,13 +329,13 @@ h1, h2, h3, p, label, span, div {{
 }}
 /* Rounded Pill Buttons */
 .stButton > button[kind="primary"] {{
-  background: linear-gradient(135deg, {PAL['accent']}, #3B82F6) !important;
+  background: linear-gradient(135deg, {PAL['accent']}, {PAL['accent_end']}) !important;
   border: none !important;
   color: #FFFFFF !important;
   border-radius: 999px !important;
   font-weight: 600 !important;
   padding: 0.48rem 1.15rem !important;
-  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25) !important;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.24) !important;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }}
 .stButton > button[kind="primary"] p,
@@ -342,7 +344,7 @@ h1, h2, h3, p, label, span, div {{
 }}
 .stButton > button[kind="primary"]:hover {{
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35) !important;
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.34) !important;
 }}
 .stButton > button[kind="secondary"],
 [data-testid="stPopover"] button {{
@@ -374,7 +376,7 @@ h1, h2, h3, p, label, span, div {{
   color: {PAL['text']} !important;
   box-shadow: {PAL['shadow']} !important;
 }}
-/* Rounded Inputs, Selectboxes & Steppers */
+/* Rounded Inputs, Selectboxes, Checkboxes & Steppers */
 [data-testid="stSelectbox"] > div,
 [data-testid="stSelectbox"] [data-baseweb="select"],
 [data-testid="stSelectbox"] [data-baseweb="select"] > div,
@@ -405,6 +407,9 @@ h1, h2, h3, p, label, span, div {{
 [data-baseweb="popover"] li {{
   color: {PAL['text']} !important;
 }}
+[data-baseweb="input"],
+[data-baseweb="base-input"],
+[data-baseweb="textarea"],
 textarea, input[type="text"], input[type="password"], input[type="number"],
 [data-testid="stNumberInput"] > div > div,
 [data-testid="stNumberInput"] button {{
@@ -414,10 +419,21 @@ textarea, input[type="text"], input[type="password"], input[type="number"],
   border-color: {PAL['border']} !important;
   border-radius: 14px !important;
 }}
+[data-testid="stCheckbox"] label > span:first-child {{
+  background-color: {PAL['glass_strong']} !important;
+  border-color: {PAL['border']} !important;
+  border-radius: 6px !important;
+}}
 [data-testid="stFileUploaderDropzone"] {{
   background: {PAL['surface']} !important;
   border: 1px dashed {PAL['border']} !important;
   border-radius: 18px !important;
+}}
+[data-testid="stFileUploaderDropzone"] button {{
+  background: {PAL['glass_strong']} !important;
+  color: {PAL['text']} !important;
+  border: 1px solid {PAL['border']} !important;
+  border-radius: 999px !important;
 }}
 /* Tabs */
 .stTabs [data-baseweb="tab-list"] {{
@@ -531,7 +547,7 @@ textarea, input[type="text"], input[type="password"], input[type="number"],
   width: 40%;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, {PAL['accent']}, #10B981);
+  background: linear-gradient(90deg, {PAL['accent']}, {PAL['accent_end']});
   animation: cd-slide 1.2s ease-in-out infinite;
 }}
 </style>"""
