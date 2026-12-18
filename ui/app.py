@@ -381,6 +381,10 @@ h1, h2, h3, p, label, span, div {{
   border-color: {PAL['border']} !important;
   border-radius: 14px !important;
 }}
+[data-baseweb="select"] > div > div {{
+  background: transparent !important;
+  color: {PAL['text']} !important;
+}}
 [data-baseweb="select"] svg {{
   fill: {PAL['text']} !important;
   color: {PAL['text']} !important;
@@ -456,6 +460,9 @@ textarea, input[type="text"], input[type="password"], input[type="number"] {{
   padding: 0.68rem 1rem;
   color: {PAL['text']};
   border-bottom: 1px solid {PAL['border']};
+}}
+.cd-table td:first-child {{
+  white-space: nowrap;
 }}
 .cd-table tr:last-child td {{
   border-bottom: none;
