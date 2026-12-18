@@ -1,0 +1,190 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[pdftex,hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.10in}
+\addtolength{\topmargin}{-0.72in}
+\addtolength{\textheight}{1.38in}
+
+\urlstyle{rm}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0pt}
+
+\titleformat{\section}
+  {\scshape\raggedright\normalsize}
+  {}
+  {0em}
+  {}
+  [\color{black}\titlerule]
+
+\titlespacing*{\section}{0pt}{3.5pt}{2pt}
+
+\newcommand{\resumeSubheading}[4]{
+  \item
+  \begin{tabular*}{0.98\textwidth}{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{#3} & \textit{#4}
+  \end{tabular*}
+  \vspace{0pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{
+  \begin{itemize}[leftmargin=0pt,label={},itemsep=1.2pt,topsep=0pt,parsep=0pt,partopsep=0pt]
+}
+\newcommand{\resumeSubHeadingListEnd}{
+  \end{itemize}
+  \vspace{-1.5pt}
+}
+\newcommand{\resumeItemListStart}{
+  \begin{itemize}[leftmargin=1.15em,label={--},itemsep=0.2pt,topsep=0.4pt,parsep=0pt,partopsep=0pt]
+}
+\newcommand{\resumeItemListEnd}{
+  \end{itemize}
+  \vspace{0.3pt}
+}
+\newcommand{\resumeSubItem}[2]{
+  \item\small{\textbf{#1}: #2}
+}
+
+\begin{document}
+
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{\Large Vishal Bhutekar} &
+  Email: \href{mailto:vishal.bhutekar1@gmail.com}{vishal.bhutekar1@gmail.com} \\
+  \href{https://vishalbhutekar.me}{Portfolio: vishalbhutekar.me} &
+  Mobile: +91 8261830043 \\
+  \href{https://github.com/vishal-bhutekar21}{GitHub: github.com/vishal-bhutekar21} &
+  \href{https://www.linkedin.com/in/vishal-bhutekar21/}{LinkedIn: vishal-bhutekar21}
+\end{tabular*}
+
+\section{Summary}
+\small{
+Software \& Agentic AI Developer (B.Tech CSE, \textbf{CGPA 8.47}) who has shipped mobile apps to \textbf{25,000+ downloads} and built
+end-to-end \textbf{LangGraph AI agents, Policy RAG pipelines, FastAPI backends}, and \textbf{AWS/Firebase} systems. Strong in
+\textbf{Python, Kotlin, Java, SQL, TypeScript, DSA, and System Design}. \textbf{IndiaSkills 2026 National Medallist (AIR 4)} and multi-time hackathon winner.
+}
+
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Government College of Engineering, Chhatrapati Sambhajinagar}
+    {Maharashtra, India}
+    {B.Tech -- Computer Science and Engineering; CGPA: 8.47 (Pursuing)}
+    {Aug 2024 -- June 2027}
+
+  \resumeSubheading
+    {Government Polytechnic, Ambad}
+    {Maharashtra, India}
+    {Diploma -- Computer Engineering; Percentage: 92.00\%}
+    {June 2021 -- June 2024}
+\resumeSubHeadingListEnd
+
+\section{Internship Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {TrakBond}
+    {}
+    {AI \& Mobile Innovation Intern}
+    {June 2026 -- Present}
+
+  \resumeItemListStart
+    \item {Contributed to \href{https://play.google.com/store/apps/details?id=com.trakbond.trailx2}{TrakBond} (25,000+ combined downloads; 15,000+ Android) and cut onboarding time by \textbf{68\% (25s to 8s)} via deep links and contextual permissions.}
+    \item {Integrated \textbf{PostHog and Firebase Analytics} to measure funnel drop-offs, drive AI innovation research, and automate Maestro UI tests.}
+    \item {Managed \textbf{AWS deployments, CloudFront CDN}, and CI/CD pipelines for production releases.}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {AquilaEvents}
+    {Noida, India}
+    {Mobile App Developer Intern}
+    {March 2026 -- May 2026}
+
+  \resumeItemListStart
+    \item {Built \href{https://play.google.com/store/apps/details?id=co.promotr.app}{Promotr} UI with \textbf{Jetpack Compose, Kotlin Flow, MVVM-Hilt}, and Retrofit REST APIs, and published releases on Google Play.}
+    \item {Engineered event registration and real-time \textbf{SMS/push broadcasting} using DynamoDB, S3, FCM, and containerized AWS backends.}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {FlippitMedia}
+    {Mumbai, India}
+    {Web Developer Intern}
+    {August 2025 -- January 2026}
+
+  \resumeItemListStart
+    \item {Developed a responsive health platform, lightweight CRM, and SEO-optimized cross-device web interfaces.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Projects}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {ClaimDost -- Human-in-the-Loop Insurance Claims AI}
+    {\textbf{Repo:} \href{https://github.com/vishal-bhutekar21/claimdost}{\textbf{github.com/vishal-bhutekar21/claimdost}}}
+    {Python, LangGraph, FastAPI, Streamlit, SQLite, Gemini / Claude / Groq}
+    {Dec 2026}
+
+  \resumeItemListStart
+    \item {Architected a 6-node stateful \textbf{LangGraph} agent that parses PDF/PNG bills via local OCR \& edge-sharpness scoring, runs SQLite policy/duplicate checks, retrieves clause-level \textbf{Policy RAG} rules, and computes deterministic payouts.}
+    \item {Implemented persistent \textbf{Human-in-the-Loop} approval gates (\texttt{interrupt()}/\texttt{Command(resume=...)} via \texttt{SqliteSaver}) for high-value ($>$INR 25k) or blurry scans, pre-LLM PII redaction (Aadhaar/PAN/UPI), and prompt-injection blocking.}
+    \item {Built a 12-case automated evaluation suite achieving \textbf{100\% decision accuracy}, \textbf{INR 0 payout MAE}, \textbf{0 PII leaks}, and \textbf{100\% injection defense}, served via FastAPI and a Light/Dark Streamlit UI.}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {Codes For Tomorrow Chat Backend}
+    {\textbf{Repo:} \href{https://github.com/vishal-bhutekar21/codesfortomorrow-chat-backend}{\textbf{GitHub}}}
+    {Node.js, TypeScript (Strict), PostgreSQL, Firebase Firestore, Vitest}
+    {}
+
+  \resumeItemListStart
+    \item {Built a production multi-tenant chat backend with PostgreSQL persistence, Firestore real-time sync, and automated Vitest integration tests.}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {MyGECCS Campus Security}
+    {\textbf{Live:} \href{https://play.google.com/store/apps/details?id=com.geccs.campus}{\textbf{Play Store}}}
+    {Kotlin, Jetpack Compose, MVVM, Firebase Auth, Cloud Firestore}
+    {}
+
+  \resumeItemListStart
+    \item {Shipped campus safety app serving \textbf{1,500+ active users} with real-time security alerts and role-based Firestore workflows.}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {JustU Launcher -- Digital Detox}
+    {\textbf{Live:} \href{https://play.google.com/store/apps/details?id=com.justu.launcher}{\textbf{Play Store}}}
+    {Kotlin, Jetpack Compose, Material 3, AccessibilityService}
+    {}
+
+  \resumeItemListStart
+    \item {Published minimal focus launcher with \textbf{500+ downloads}, Clean Architecture, and screen-time intervention controls.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Skills}
+\resumeSubHeadingListStart
+  \resumeSubItem{Agentic AI \& Backend}{LangGraph, LangChain, Policy RAG, FastAPI, Streamlit, Pydantic, Local OCR, Node.js, Express.js, Spring Boot}
+  \resumeSubItem{Languages}{Python, Kotlin, Java, SQL, TypeScript, JavaScript, C++}
+  \resumeSubItem{Databases \& Cloud}{SQLite, PostgreSQL, MySQL, DynamoDB, Firebase (Firestore, Auth, FCM), AWS (S3, CloudFront), Docker}
+  \resumeSubItem{Mobile \& Core}{Android SDK, Jetpack Compose, MVVM, Coroutines, Flow, Hilt, Room, DSA, OOP, DBMS, System Design}
+\resumeSubHeadingListEnd
+
+\section{Achievements, Leadership \& Certifications}
+\begin{itemize}[leftmargin=1.15em,label={$\bullet$},itemsep=0.2pt,topsep=0pt,parsep=0pt,partopsep=0pt]
+  \item {\textbf{Competitions:} \textbf{IndiaSkills 2026} Medallion of Excellence (\textbf{AIR 4}, Delhi); Gold -- West Regionals & MaharashtraSkills; 1st -- HackFusion'25, Innovo, \& National Project Competition.}
+  \item {\textbf{Leadership \& Certs:} Android Coach (C-Cube, GECA), Google Student Ambassador | Accenture Data Analytics, JPMorgan SWE, CodeFt Android.}
+\end{itemize}
+
+\end{document}
