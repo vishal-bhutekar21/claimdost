@@ -25,6 +25,7 @@ from src.security import count_unmasked_pii
 def run_evaluation(
     dataset_path: Path | None = None,
     llm_provider: str = "mock",
+    api_key: str | None = None,
     persist_to_db: bool = True,
 ) -> dict[str, Any]:
     """Run all evaluation cases against an isolated temp DB & checkpointer, and log metrics."""
@@ -66,6 +67,7 @@ def run_evaluation(
                 chroma_path=settings.chroma_path,
                 checkpoint_db_path=eval_ckpt,
                 llm_provider=llm_provider,
+                api_key=api_key,
             )
 
             actual_status = res.get("final_status", "UNKNOWN")

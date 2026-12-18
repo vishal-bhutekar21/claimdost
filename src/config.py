@@ -26,6 +26,8 @@ class Settings:
     gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
     groq_api_key: str = os.getenv("GROQ_API_KEY", "").strip()
     groq_model: str = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile").strip()
+    anthropic_api_key: str = os.getenv("ANTHROPIC_API_KEY", "").strip()
+    claude_model: str = os.getenv("CLAUDE_MODEL", "claude-3-5-haiku-latest").strip()
 
     high_value_threshold_inr: int = int(os.getenv("HIGH_VALUE_THRESHOLD_INR", "25000"))
     low_ocr_confidence_threshold: float = float(
@@ -51,6 +53,8 @@ def get_settings() -> Settings:
         gemini_model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip(),
         groq_api_key=os.getenv("GROQ_API_KEY", "").strip(),
         groq_model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile").strip(),
+        anthropic_api_key=os.getenv("ANTHROPIC_API_KEY", "").strip(),
+        claude_model=os.getenv("CLAUDE_MODEL", "claude-3-5-haiku-latest").strip(),
         high_value_threshold_inr=int(os.getenv("HIGH_VALUE_THRESHOLD_INR", "25000")),
         low_ocr_confidence_threshold=float(
             os.getenv("LOW_OCR_CONFIDENCE_THRESHOLD", "0.75")

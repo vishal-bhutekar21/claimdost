@@ -1,4 +1,4 @@
-"""ClaimDost — Polished Minimalistic UI with Light/Dark Mode, SVGs, Theme Tables & Animated Loader."""
+"""ClaimDost — Rounded Liquid-Glass Minimalistic UI with Single Theme Toggle & Multi-LLM Key Settings."""
 
 from __future__ import annotations
 
@@ -35,76 +35,96 @@ st.set_page_config(
 
 if "theme" not in st.session_state:
     st.session_state["theme"] = "light"
+if "api_keys" not in st.session_state:
+    st.session_state["api_keys"] = {"gemini": "", "claude": "", "groq": ""}
 
 theme_mode: str = st.session_state["theme"]
 
 THEMES: dict[str, dict[str, str]] = {
     "light": {
-        "bg": "#F6F8FC",
-        "card": "#FFFFFF",
-        "surface": "#F1F5F9",
-        "border": "#CBD5E1",
-        "border_soft": "#E2E8F0",
+        "bg_css": (
+            "radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.10), transparent 38%), "
+            "radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.08), transparent 36%), "
+            "linear-gradient(180deg, #F9FBFF 0%, #F1F5FC 100%)"
+        ),
+        "bg_solid": "#F6F8FD",
+        "glass": "rgba(255, 255, 255, 0.80)",
+        "glass_strong": "rgba(255, 255, 255, 0.94)",
+        "surface": "rgba(241, 245, 249, 0.85)",
+        "border": "rgba(203, 213, 225, 0.75)",
+        "border_glass": "rgba(255, 255, 255, 0.9)",
         "text": "#0F172A",
         "muted": "#64748B",
         "accent": "#4F46E5",
         "accent_hover": "#4338CA",
-        "accent_soft": "#EEF2FF",
+        "accent_soft": "rgba(79, 70, 229, 0.10)",
         "success": "#059669",
-        "success_bg": "#ECFDF5",
+        "success_bg": "rgba(236, 253, 245, 0.88)",
         "warning": "#D97706",
-        "warning_bg": "#FFFBEB",
+        "warning_bg": "rgba(255, 251, 235, 0.90)",
         "danger": "#DC2626",
-        "danger_bg": "#FEF2F2",
-        "shadow": "0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px rgba(15, 23, 42, 0.04)",
+        "danger_bg": "rgba(254, 242, 242, 0.90)",
+        "shadow": "0 8px 32px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
     },
     "dark": {
-        "bg": "#0B1120",
-        "card": "#111827",
-        "surface": "#1E293B",
-        "border": "#334155",
-        "border_soft": "#1F2937",
+        "bg_css": (
+            "radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.16), transparent 40%), "
+            "radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.10), transparent 36%), "
+            "linear-gradient(180deg, #090E1A 0%, #0F172A 100%)"
+        ),
+        "bg_solid": "#0B1120",
+        "glass": "rgba(17, 24, 39, 0.78)",
+        "glass_strong": "rgba(17, 24, 39, 0.94)",
+        "surface": "rgba(30, 41, 59, 0.78)",
+        "border": "rgba(51, 65, 85, 0.75)",
+        "border_glass": "rgba(71, 85, 105, 0.45)",
         "text": "#F8FAFC",
         "muted": "#94A3B8",
         "accent": "#6366F1",
         "accent_hover": "#4F46E5",
-        "accent_soft": "rgba(99, 102, 241, 0.16)",
+        "accent_soft": "rgba(99, 102, 241, 0.18)",
         "success": "#34D399",
-        "success_bg": "rgba(16, 185, 129, 0.12)",
+        "success_bg": "rgba(16, 185, 129, 0.14)",
         "warning": "#FBBF24",
-        "warning_bg": "rgba(245, 158, 11, 0.12)",
+        "warning_bg": "rgba(245, 158, 11, 0.14)",
         "danger": "#F87171",
-        "danger_bg": "rgba(239, 68, 68, 0.12)",
-        "shadow": "0 2px 10px rgba(0, 0, 0, 0.4)",
+        "danger_bg": "rgba(239, 68, 68, 0.14)",
+        "shadow": "0 10px 34px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.06)",
     },
 }
 
 PAL = THEMES[theme_mode]
 
+
 def _svg_img(svg_str: str, width: int, height: int, extra_style: str = "") -> str:
     b64 = base64.b64encode(svg_str.encode("utf-8")).decode("ascii")
-    return f'<img src="data:image/svg+xml;base64,{b64}" width="{width}" height="{height}" style="display:inline-block;flex-shrink:0;{extra_style}" alt=""/>'
+    return (
+        f'<img src="data:image/svg+xml;base64,{b64}" width="{width}" height="{height}" '
+        f'style="display:inline-block;flex-shrink:0;{extra_style}" alt=""/>'
+    )
 
 
 LOGO_SVG = _svg_img(
-    f'<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">'
-    f'<rect width="40" height="40" rx="11" fill="{PAL["accent"]}"/>'
-    f'<path d="M20 9L29 12.6V19.6C29 25.1 25.2 29.8 20 31.3C14.8 29.8 11 25.1 11 19.6V12.6L20 9Z" stroke="white" stroke-width="2.1" stroke-linejoin="round"/>'
-    f'<path d="M16 20.2L18.8 23L24.2 17.4" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>'
+    f'<svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">'
+    f'<defs><linearGradient id="g" x1="0" y1="0" x2="42" y2="42" gradientUnits="userSpaceOnUse">'
+    f'<stop stop-color="{PAL["accent"]}"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>'
+    f'<rect width="42" height="42" rx="14" fill="url(#g)"/>'
+    f'<path d="M21 9.5L30 13.2V20.4C30 26.1 26.2 31 21 32.5C15.8 31 12 26.1 12 20.4V13.2L21 9.5Z" stroke="white" stroke-width="2.1" stroke-linejoin="round"/>'
+    f'<path d="M16.8 21.1L19.6 24L25.4 18" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>'
     f"</svg>",
-    40,
-    40,
+    42,
+    42,
 )
 
 EMPTY_STATE_SVG = _svg_img(
-    f'<svg width="58" height="58" viewBox="0 0 58 58" fill="none" xmlns="http://www.w3.org/2000/svg">'
-    f'<rect x="5" y="5" width="48" height="48" rx="14" fill="{PAL["accent_soft"]}"/>'
-    f'<path d="M21.5 18H31.5L36.5 23V38C36.5 39.1 35.6 40 34.5 40H21.5C20.4 40 19.5 39.1 19.5 38V20C19.5 18.9 20.4 18 21.5 18Z" stroke="{PAL["accent"]}" stroke-width="2.1" stroke-linejoin="round"/>'
-    f'<path d="M31.5 18V23H36.5" stroke="{PAL["accent"]}" stroke-width="2.1" stroke-linejoin="round"/>'
-    f'<path d="M24 29H32M24 33.5H29" stroke="{PAL["accent"]}" stroke-width="2.1" stroke-linecap="round"/>'
+    f'<svg width="62" height="62" viewBox="0 0 62 62" fill="none" xmlns="http://www.w3.org/2000/svg">'
+    f'<rect x="4" y="4" width="54" height="54" rx="18" fill="{PAL["accent_soft"]}"/>'
+    f'<path d="M23 19.5H33.5L38.5 24.5V40.5C38.5 41.6 37.6 42.5 36.5 42.5H23C21.9 42.5 21 41.6 21 40.5V21.5C21 20.4 21.9 19.5 23 19.5Z" stroke="{PAL["accent"]}" stroke-width="2.1" stroke-linejoin="round"/>'
+    f'<path d="M33.5 19.5V24.5H38.5" stroke="{PAL["accent"]}" stroke-width="2.1" stroke-linejoin="round"/>'
+    f'<path d="M25.5 31H34M25.5 35.5H30.5" stroke="{PAL["accent"]}" stroke-width="2.1" stroke-linecap="round"/>'
     f"</svg>",
-    58,
-    58,
+    62,
+    62,
 )
 
 
@@ -138,7 +158,7 @@ def _loader_html(title: str, subtitle: str) -> str:
         f'<div class="cd-loader-card">'
         f'<div class="cd-loader-row">'
         f'<svg class="cd-spinner" width="26" height="26" viewBox="0 0 24 24" fill="none">'
-        f'<circle cx="12" cy="12" r="9.5" stroke="{PAL["border_soft"]}" stroke-width="3"/>'
+        f'<circle cx="12" cy="12" r="9.5" stroke="{PAL["border"]}" stroke-width="3"/>'
         f'<path d="M12 2.5A9.5 9.5 0 0 1 21.5 12" stroke="{PAL["accent"]}" stroke-width="3" stroke-linecap="round"/>'
         f"</svg>"
         f"<div>"
@@ -151,7 +171,6 @@ def _loader_html(title: str, subtitle: str) -> str:
 
 
 def _render_html_table(rows: list[dict[str, Any]], columns: list[tuple[str, str]]) -> None:
-    """Render a crisp Light/Dark theme-aware HTML table."""
     if not rows:
         return
     ths = "".join(f"<th>{html.escape(label)}</th>" for _, label in columns)
@@ -160,14 +179,11 @@ def _render_html_table(rows: list[dict[str, Any]], columns: list[tuple[str, str]
         tds = []
         for key, _ in columns:
             val = row.get(key, "—")
-            if isinstance(val, bool):
-                text = "Yes" if val else "No"
-            else:
-                text = str(val)
+            text = ("Yes" if val else "No") if isinstance(val, bool) else str(val)
             style_extra = ""
             if key in {"status", "Status"}:
                 upper = text.upper()
-                if upper == "APPROVED" or upper == "ACTIVE":
+                if upper in {"APPROVED", "ACTIVE"}:
                     style_extra = f' style="color:{PAL["success"]}; font-weight:600;"'
                 elif upper == "PENDING_HUMAN":
                     style_extra = f' style="color:{PAL["warning"]}; font-weight:600;"'
@@ -176,16 +192,15 @@ def _render_html_table(rows: list[dict[str, Any]], columns: list[tuple[str, str]
             tds.append(f"<td{style_extra}>{html.escape(text)}</td>")
         trs.append("<tr>" + "".join(tds) + "</tr>")
 
-    table_html = (
+    st.html(
         f'<div class="cd-table-wrap"><table class="cd-table">'
         f"<thead><tr>{ths}</tr></thead>"
         f"<tbody>{''.join(trs)}</tbody>"
         f"</table></div>"
     )
-    st.html(table_html)
 
 
-# Inject dynamic Light/Dark CSS theme + smooth animations (no 4-space indentation!)
+# Rounded Liquid-Glass Theme CSS
 st.html(
     f"""<style>
 #MainMenu, footer, [data-testid="stSidebarCollapsedControl"], [data-testid="stToolbar"], header[data-testid="stHeader"] {{
@@ -195,7 +210,8 @@ st.html(
   color-scheme: {theme_mode};
 }}
 html, body, .stApp, [data-testid="stAppViewContainer"] {{
-  background-color: {PAL['bg']} !important;
+  background: {PAL['bg_css']} !important;
+  background-color: {PAL['bg_solid']} !important;
   color: {PAL['text']} !important;
 }}
 .block-container {{
@@ -211,7 +227,7 @@ h1, h2, h3, p, label, span, div {{
 .cd-brand {{
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.95rem;
 }}
 .cd-title {{
   font-size: 1.55rem;
@@ -222,13 +238,13 @@ h1, h2, h3, p, label, span, div {{
   color: {PAL['text']};
 }}
 .cd-subtitle {{
-  font-size: 0.9rem;
+  font-size: 0.89rem;
   color: {PAL['muted']} !important;
-  margin-top: 0.2rem;
+  margin-top: 0.22rem;
   margin-bottom: 0;
 }}
 .cd-section-label {{
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -239,21 +255,26 @@ h1, h2, h3, p, label, span, div {{
   color: {PAL['muted']} !important;
   font-size: 0.9rem;
 }}
-/* Cards & Containers */
+/* Liquid Glass Cards */
 [data-testid="stVerticalBlockBorderWrapper"] {{
-  background-color: {PAL['card']} !important;
-  border: 1px solid {PAL['border_soft']} !important;
-  border-radius: 14px !important;
+  background: {PAL['glass']} !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid {PAL['border_glass']} !important;
+  border-radius: 22px !important;
   box-shadow: {PAL['shadow']} !important;
 }}
 /* Decision Banner */
 .cd-banner {{
   display: flex;
   align-items: flex-start;
-  gap: 0.85rem;
-  padding: 1.1rem 1.25rem;
-  border-radius: 14px;
+  gap: 0.9rem;
+  padding: 1.2rem 1.35rem;
+  border-radius: 20px;
   border: 1px solid {PAL['border']};
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: {PAL['shadow']};
   margin-bottom: 1rem;
 }}
 .cd-banner-approved {{
@@ -284,12 +305,14 @@ h1, h2, h3, p, label, span, div {{
   color: {PAL['muted']} !important;
   margin-top: 0.45rem;
 }}
-/* Metrics */
+/* Liquid Glass Metrics */
 [data-testid="stMetric"] {{
-  background-color: {PAL['card']};
-  border: 1px solid {PAL['border_soft']};
-  border-radius: 12px;
-  padding: 0.85rem 1rem;
+  background: {PAL['glass']};
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid {PAL['border_glass']};
+  border-radius: 18px;
+  padding: 0.9rem 1.05rem;
   box-shadow: {PAL['shadow']};
 }}
 [data-testid="stMetricLabel"] p {{
@@ -302,29 +325,35 @@ h1, h2, h3, p, label, span, div {{
   font-size: 1.35rem !important;
   font-weight: 700 !important;
 }}
-/* Buttons & Popover */
+/* Rounded Pill Buttons */
 .stButton > button[kind="primary"] {{
-  background-color: {PAL['accent']} !important;
-  border: 1px solid {PAL['accent']} !important;
+  background: linear-gradient(135deg, {PAL['accent']}, #3B82F6) !important;
+  border: none !important;
   color: #FFFFFF !important;
-  border-radius: 10px !important;
+  border-radius: 999px !important;
   font-weight: 600 !important;
+  padding: 0.48rem 1.15rem !important;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }}
 .stButton > button[kind="primary"] p,
 .stButton > button[kind="primary"] span {{
   color: #FFFFFF !important;
 }}
 .stButton > button[kind="primary"]:hover {{
-  background-color: {PAL['accent_hover']} !important;
-  border-color: {PAL['accent_hover']} !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35) !important;
 }}
 .stButton > button[kind="secondary"],
 [data-testid="stPopover"] button {{
-  background-color: {PAL['card']} !important;
+  background: {PAL['glass']} !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid {PAL['border']} !important;
   color: {PAL['text']} !important;
-  border-radius: 10px !important;
+  border-radius: 999px !important;
   font-weight: 500 !important;
+  padding: 0.45rem 1rem !important;
 }}
 [data-testid="stPopover"] button p,
 [data-testid="stPopover"] button span,
@@ -337,43 +366,48 @@ h1, h2, h3, p, label, span, div {{
   border-color: {PAL['accent']} !important;
 }}
 [data-testid="stPopoverBody"] {{
-  background-color: {PAL['card']} !important;
+  background: {PAL['glass_strong']} !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid {PAL['border']} !important;
+  border-radius: 20px !important;
   color: {PAL['text']} !important;
+  box-shadow: {PAL['shadow']} !important;
 }}
-/* Inputs, Selects, Radios & File Uploader */
+/* Rounded Inputs */
 [data-baseweb="select"] > div {{
-  background-color: {PAL['card']} !important;
+  background: {PAL['glass_strong']} !important;
   color: {PAL['text']} !important;
   border-color: {PAL['border']} !important;
-  border-radius: 10px !important;
+  border-radius: 14px !important;
 }}
 [data-baseweb="select"] svg {{
   fill: {PAL['text']} !important;
   color: {PAL['text']} !important;
 }}
 [data-baseweb="popover"] ul {{
-  background-color: {PAL['card']} !important;
+  background: {PAL['glass_strong']} !important;
   border: 1px solid {PAL['border']} !important;
+  border-radius: 14px !important;
 }}
 [data-baseweb="popover"] li {{
   color: {PAL['text']} !important;
 }}
-textarea, input[type="text"], input[type="number"] {{
-  background-color: {PAL['card']} !important;
+textarea, input[type="text"], input[type="password"], input[type="number"] {{
+  background: {PAL['glass_strong']} !important;
   color: {PAL['text']} !important;
   border-color: {PAL['border']} !important;
-  border-radius: 10px !important;
+  border-radius: 14px !important;
 }}
 [data-testid="stFileUploaderDropzone"] {{
-  background-color: {PAL['surface']} !important;
+  background: {PAL['surface']} !important;
   border: 1px dashed {PAL['border']} !important;
-  border-radius: 12px !important;
+  border-radius: 18px !important;
 }}
 /* Tabs */
 .stTabs [data-baseweb="tab-list"] {{
   gap: 1.75rem;
-  border-bottom: 1px solid {PAL['border_soft']};
+  border-bottom: 1px solid {PAL['border']};
   margin-bottom: 1.5rem;
 }}
 .stTabs [data-baseweb="tab"] {{
@@ -391,13 +425,15 @@ textarea, input[type="text"], input[type="number"] {{
   color: {PAL['accent']} !important;
   font-weight: 600 !important;
 }}
-/* Theme-aware HTML Tables */
+/* Rounded Liquid-Glass Tables */
 .cd-table-wrap {{
   width: 100%;
   overflow-x: auto;
-  border: 1px solid {PAL['border_soft']};
-  border-radius: 12px;
-  background-color: {PAL['card']};
+  border: 1px solid {PAL['border']};
+  border-radius: 18px;
+  background: {PAL['glass']};
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: {PAL['shadow']};
 }}
 .cd-table {{
@@ -407,27 +443,27 @@ textarea, input[type="text"], input[type="number"] {{
 }}
 .cd-table th {{
   text-align: left;
-  padding: 0.65rem 0.9rem;
-  background-color: {PAL['surface']};
+  padding: 0.72rem 1rem;
+  background: {PAL['surface']};
   color: {PAL['muted']};
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  border-bottom: 1px solid {PAL['border_soft']};
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid {PAL['border']};
 }}
 .cd-table td {{
-  padding: 0.62rem 0.9rem;
+  padding: 0.68rem 1rem;
   color: {PAL['text']};
-  border-bottom: 1px solid {PAL['border_soft']};
+  border-bottom: 1px solid {PAL['border']};
 }}
 .cd-table tr:last-child td {{
   border-bottom: none;
 }}
 .cd-table tbody tr:hover td {{
-  background-color: {PAL['surface']};
+  background: {PAL['surface']};
 }}
-/* Animated Loader */
+/* Smooth Animated Loader */
 @keyframes cd-spin {{
   from {{ transform: rotate(0deg); }}
   to {{ transform: rotate(360deg); }}
@@ -441,10 +477,12 @@ textarea, input[type="text"], input[type="number"] {{
   flex-shrink: 0;
 }}
 .cd-loader-card {{
-  background-color: {PAL['card']};
-  border: 1px solid {PAL['border_soft']};
-  border-radius: 14px;
-  padding: 1.15rem 1.25rem;
+  background: {PAL['glass']};
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid {PAL['border_glass']};
+  border-radius: 20px;
+  padding: 1.2rem 1.35rem;
   margin-bottom: 1rem;
   box-shadow: {PAL['shadow']};
 }}
@@ -505,6 +543,13 @@ def _check_api_online() -> bool:
         return False
 
 
+def _active_api_key(provider_choice: str) -> str | None:
+    if provider_choice in {"gemini", "claude", "groq"}:
+        val = (st.session_state["api_keys"].get(provider_choice) or "").strip()
+        return val or None
+    return None
+
+
 def _submit_claim_hybrid(
     *,
     api_online: bool,
@@ -514,6 +559,7 @@ def _submit_claim_hybrid(
     raw_text: str | None = None,
     ocr_confidence: float | None = None,
     llm_provider: str | None = None,
+    api_key: str | None = None,
 ) -> dict[str, Any]:
     if api_online:
         data: dict[str, Any] = {}
@@ -530,10 +576,12 @@ def _submit_claim_hybrid(
         elif file_path is not None:
             files = {"file": (file_path.name, file_path.read_bytes())}
 
+        headers = {"X-LLM-API-Key": api_key} if api_key else {}
         resp = httpx.post(
             f"{API_URL}/claims/process",
             data=data,
             files=files,
+            headers=headers,
             timeout=60.0,
         )
         resp.raise_for_status()
@@ -553,6 +601,7 @@ def _submit_claim_hybrid(
         raw_text=raw_text,
         ocr_confidence=ocr_confidence,
         llm_provider=None if llm_provider == "auto" else llm_provider,
+        api_key=api_key,
     )
 
 
@@ -611,10 +660,10 @@ def _format_inr(amount: int | float) -> str:
     return f"INR {int(amount):,}"
 
 
-# Top Header: SVG Logo + Title + Light/Dark Buttons + Settings
+# Top Header: SVG Brand + Single Light/Dark Pill Toggle + Settings Popover
 api_online = _check_api_online()
-hdr_left, hdr_light, hdr_dark, hdr_settings = st.columns(
-    [4.6, 0.8, 0.8, 1.05],
+hdr_left, hdr_theme, hdr_settings = st.columns(
+    [5.0, 1.05, 1.05],
     vertical_alignment="center",
 )
 with hdr_left:
@@ -624,33 +673,44 @@ with hdr_left:
         f'<p class="cd-subtitle">Autonomous insurance claims verification, policy RAG, and officer review</p>'
         f"</div></div>"
     )
-with hdr_light:
-    if st.button(
-        "Light",
-        key="btn_theme_light",
-        type="primary" if theme_mode == "light" else "secondary",
-        width="stretch",
-    ):
-        st.session_state["theme"] = "light"
-        st.rerun()
-with hdr_dark:
-    if st.button(
-        "Dark",
-        key="btn_theme_dark",
-        type="primary" if theme_mode == "dark" else "secondary",
-        width="stretch",
-    ):
-        st.session_state["theme"] = "dark"
+with hdr_theme:
+    toggle_label = "Dark Mode" if theme_mode == "light" else "Light Mode"
+    if st.button(toggle_label, key="btn_theme_toggle", width="stretch"):
+        st.session_state["theme"] = "dark" if theme_mode == "light" else "light"
         st.rerun()
 with hdr_settings:
     with st.popover("Settings", width="stretch"):
         st.caption(f"Backend: {'FastAPI Connected' if api_online else 'Local Direct Mode'}")
         provider_choice = st.selectbox(
-            "LLM Provider",
-            options=["auto", "mock", "gemini", "groq"],
+            "Agent / LLM Provider",
+            options=["auto", "gemini", "claude", "groq", "mock"],
             index=0,
             key="provider_choice",
         )
+        if provider_choice in {"gemini", "claude", "groq"}:
+            key_label = {
+                "gemini": "Google Gemini API Key",
+                "claude": "Anthropic Claude API Key",
+                "groq": "Groq API Key",
+            }[provider_choice]
+            entered_key = st.text_input(
+                key_label,
+                value=st.session_state["api_keys"].get(provider_choice, ""),
+                type="password",
+                placeholder="Paste your API key (used live for this session)",
+                key=f"input_key_{provider_choice}",
+            )
+            st.session_state["api_keys"][provider_choice] = entered_key.strip()
+            if entered_key.strip():
+                st.caption(f"Active session key configured for {provider_choice.title()}.")
+            else:
+                st.caption(f"Leave blank to use .env {provider_choice.upper()} key if configured.")
+        elif provider_choice == "auto":
+            st.caption("Uses .env default provider with automatic fallback.")
+        else:
+            st.caption("Offline deterministic mode — zero external API calls.")
+
+        st.divider()
         if st.button("Reset Sample Data", width="stretch"):
             seed_database(reset=True)
             generate_all_samples()
@@ -659,6 +719,7 @@ with hdr_settings:
             st.rerun()
 
 provider_choice = st.session_state.get("provider_choice", "auto")
+active_key = _active_api_key(provider_choice)
 pending_claims = _fetch_claims_hybrid(api_online, status="PENDING_HUMAN")
 queue_label = f"Review Queue ({len(pending_claims)})" if pending_claims else "Review Queue"
 
@@ -739,6 +800,7 @@ with tab_process:
                         file_path=selected_sample,
                         ocr_confidence=custom_conf,
                         llm_provider=provider_choice,
+                        api_key=active_key,
                     )
                 elif input_mode == "Upload File" and uploaded_file is not None:
                     res = _submit_claim_hybrid(
@@ -747,6 +809,7 @@ with tab_process:
                         file_bytes=uploaded_file.getvalue(),
                         ocr_confidence=custom_conf,
                         llm_provider=provider_choice,
+                        api_key=active_key,
                     )
                 elif input_mode == "Paste Text" and pasted_text.strip():
                     res = _submit_claim_hybrid(
@@ -754,6 +817,7 @@ with tab_process:
                         raw_text=pasted_text,
                         ocr_confidence=custom_conf,
                         llm_provider=provider_choice,
+                        api_key=active_key,
                     )
                 else:
                     loader_slot.empty()
@@ -772,9 +836,9 @@ with tab_process:
         if not res:
             with st.container(border=True):
                 st.html(
-                    f'<div style="text-align:center; padding: 2.5rem 1.25rem;">'
+                    f'<div style="text-align:center; padding: 2.6rem 1.25rem;">'
                     f"{EMPTY_STATE_SVG}"
-                    f'<p style="font-weight:600; font-size:1rem; margin: 0.85rem 0 0.3rem 0; color:{PAL["text"]};">'
+                    f'<p style="font-weight:600; font-size:1.02rem; margin: 0.9rem 0 0.35rem 0; color:{PAL["text"]};">'
                     f"Ready to verify a claim</p>"
                     f'<p style="margin:0; font-size:0.9rem; color:{PAL["muted"]};">'
                     f"Select a sample bill or upload a document on the left to inspect extraction, "
@@ -1022,7 +1086,7 @@ with tab_evals:
     with ev_top1:
         eval_provider = st.selectbox(
             "Evaluation provider",
-            options=["mock", "gemini", "groq"],
+            options=["mock", "gemini", "claude", "groq"],
             index=0,
         )
     with ev_top2:
@@ -1036,10 +1100,11 @@ with tab_evals:
                 "Testing accuracy, rupee payout MAE, PII leakage, and prompt-injection defense",
             )
         )
+        eval_key = _active_api_key(eval_provider)
         if api_online:
             r = httpx.post(
                 f"{API_URL}/evals/run",
-                json={"provider": eval_provider},
+                json={"provider": eval_provider, "api_key": eval_key},
                 timeout=120.0,
             )
             r.raise_for_status()
@@ -1047,7 +1112,7 @@ with tab_evals:
         else:
             from evals.run_eval import run_evaluation
 
-            eval_res = run_evaluation(llm_provider=eval_provider)
+            eval_res = run_evaluation(llm_provider=eval_provider, api_key=eval_key)
         st.session_state["last_eval"] = eval_res
         eval_loader_slot.empty()
         st.rerun()

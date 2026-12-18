@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
 from data.seed_db import seed_database
@@ -56,6 +56,7 @@ class EvalTriggerRequest(BaseModel):
     """Request options to trigger the 12-case evaluation suite."""
 
     provider: str = Field(default="mock")
+    api_key: str | None = Field(default=None)
 
 
 @app.get("/health")
@@ -77,6 +78,7 @@ async def process_claim_endpoint(
     claim_id: str | None = Form(default=None),
     ocr_confidence: float | None = Form(default=None),
     llm_provider: str | None = Form(default=None),
+    x_llm_api_key: str | None = Header(default=None),
 ) -> dict[str, Any]:
     """Process an uploaded PDF/PNG/TXT claim document or raw text through the LangGraph agent."""
     if file is None and not (raw_text and raw_text.strip()):
@@ -100,6 +102,7 @@ async def process_claim_endpoint(
         claim_id=claim_id,
         ocr_confidence=ocr_confidence,
         llm_provider=llm_provider,
+        api_key=x_llm_api_key,
     )
     return result
 
@@ -159,4 +162,5 @@ def run_evals_endpoint(payload: EvalTriggerRequest | None = None) -> dict[str, A
     from evals.run_eval import run_evaluation
 
     provider = payload.provider if payload else "mock"
-    return run_evaluation(llm_provider=provider)
+    api_key = payload.api_key if payload else None
+    return run_evaluation(llm_provider=provider, api_key=api_key)

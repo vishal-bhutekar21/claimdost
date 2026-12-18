@@ -70,6 +70,7 @@ def _build_graph(
     chroma_path: Path | None = None,
     checkpoint_db_path: Path | None = None,
     llm_provider: str | None = None,
+    api_key: str | None = None,
 ):
     settings = get_settings()
     resolved_db = db_path or settings.db_path
@@ -96,6 +97,7 @@ def _build_graph(
         extracted_model, llm_meta = extract_claim_structured(
             san.sanitized_text,
             provider=llm_provider or state.get("provider_used"),
+            api_key=api_key,
         )
         extracted = extracted_model.model_dump()
         latency_ms = int((time.perf_counter() - t0) * 1000)
@@ -517,6 +519,7 @@ def process_claim(
     chroma_path: Path | None = None,
     checkpoint_db_path: Path | None = None,
     llm_provider: str | None = None,
+    api_key: str | None = None,
 ) -> dict[str, Any]:
     """Run the ClaimDost LangGraph workflow for a file or raw claim text."""
     cid = claim_id or f"CLM-{uuid.uuid4().hex[:8].upper()}"
@@ -525,6 +528,7 @@ def process_claim(
         chroma_path=chroma_path,
         checkpoint_db_path=checkpoint_db_path,
         llm_provider=llm_provider,
+        api_key=api_key,
     )
     try:
         initial_state: ClaimState = {

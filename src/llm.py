@@ -191,18 +191,63 @@ def _extract_with_groq(sanitized_text: str, model_name: str, api_key: str) -> tu
     return parsed, tokens
 
 
+def _extract_with_claude(
+    sanitized_text: str, model_name: str, api_key: str
+) -> tuple[ExtractedClaim, int]:
+    import json
+    import httpx
+
+    schema_hint = json.dumps(ExtractedClaim.model_json_schema(), indent=2)
+    prompt = (
+        f"{_EXTRACTION_SYSTEM_PROMPT}\n\n"
+        f"Respond ONLY with valid JSON matching this schema (no markdown fences):\n{schema_hint}\n\n"
+        f"Sanitized Claim Document:\n{sanitized_text}"
+    )
+    resp = httpx.post(
+        "https://api.anthropic.com/v1/messages",
+        headers={
+            "x-api-key": api_key,
+            "anthropic-version": "2023-06-01",
+            "content-type": "application/json",
+        },
+        json={
+            "model": model_name,
+            "max_tokens": 1024,
+            "temperature": 0,
+            "messages": [{"role": "user", "content": prompt}],
+        },
+        timeout=30.0,
+    )
+    resp.raise_for_status()
+    data = resp.json()
+    text_blocks = [
+        b.get("text", "") for b in data.get("content", []) if b.get("type") == "text"
+    ]
+    raw_json = "\n".join(text_blocks).strip()
+    if raw_json.startswith("```"):
+        raw_json = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_json, flags=re.DOTALL).strip()
+    parsed = ExtractedClaim.model_validate_json(raw_json)
+    usage = data.get("usage") or {}
+    tokens = int(usage.get("input_tokens", 0)) + int(usage.get("output_tokens", 0))
+    return parsed, tokens
+
+
 def extract_claim_structured(
     sanitized_text: str,
     provider: str | None = None,
+    api_key: str | None = None,
 ) -> tuple[ExtractedClaim, dict[str, Any]]:
-    """Extract structured claim data using Gemini -> Groq -> deterministic mock fallback."""
+    """Extract structured claim data using Gemini / Claude / Groq -> deterministic mock fallback."""
     settings = get_settings()
     chosen = (provider or settings.llm_provider or "gemini").lower()
+    override_key = (api_key or "").strip()
 
     if chosen == "gemini":
-        order = ["gemini", "groq", "mock"]
+        order = ["gemini", "groq", "claude", "mock"]
     elif chosen == "groq":
-        order = ["groq", "gemini", "mock"]
+        order = ["groq", "gemini", "claude", "mock"]
+    elif chosen in {"claude", "anthropic"}:
+        order = ["claude", "gemini", "groq", "mock"]
     else:
         order = ["mock"]
 
@@ -210,10 +255,13 @@ def extract_claim_structured(
     errors: list[str] = []
 
     for candidate in order:
-        if candidate == "gemini" and settings.google_api_key:
+        if candidate == "gemini":
+            key = override_key if (override_key and chosen == "gemini") else settings.google_api_key
+            if not key:
+                continue
             try:
                 parsed, tokens = _extract_with_gemini(
-                    sanitized_text, settings.gemini_model, settings.google_api_key
+                    sanitized_text, settings.gemini_model, key
                 )
                 latency_ms = int((time.perf_counter() - start) * 1000)
                 return parsed, {
@@ -225,10 +273,35 @@ def extract_claim_structured(
             except Exception as exc:  # pragma: no cover - external API fallback
                 errors.append(f"gemini: {exc}")
 
-        elif candidate == "groq" and settings.groq_api_key:
+        elif candidate == "claude":
+            key = (
+                override_key
+                if (override_key and chosen in {"claude", "anthropic"})
+                else settings.anthropic_api_key
+            )
+            if not key:
+                continue
+            try:
+                parsed, tokens = _extract_with_claude(
+                    sanitized_text, settings.claude_model, key
+                )
+                latency_ms = int((time.perf_counter() - start) * 1000)
+                return parsed, {
+                    "provider_used": f"claude:{settings.claude_model}",
+                    "tokens_used": tokens,
+                    "latency_ms": latency_ms,
+                    "fallback_errors": errors,
+                }
+            except Exception as exc:  # pragma: no cover - external API fallback
+                errors.append(f"claude: {exc}")
+
+        elif candidate == "groq":
+            key = override_key if (override_key and chosen == "groq") else settings.groq_api_key
+            if not key:
+                continue
             try:
                 parsed, tokens = _extract_with_groq(
-                    sanitized_text, settings.groq_model, settings.groq_api_key
+                    sanitized_text, settings.groq_model, key
                 )
                 latency_ms = int((time.perf_counter() - start) * 1000)
                 return parsed, {
