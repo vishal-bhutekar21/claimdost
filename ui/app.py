@@ -374,18 +374,22 @@ h1, h2, h3, p, label, span, div {{
   color: {PAL['text']} !important;
   box-shadow: {PAL['shadow']} !important;
 }}
-/* Rounded Inputs */
-[data-baseweb="select"] > div {{
+/* Rounded Inputs, Selectboxes & Steppers */
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {{
   background: {PAL['glass_strong']} !important;
+  background-color: {PAL['glass_strong']} !important;
   color: {PAL['text']} !important;
-  border-color: {PAL['border']} !important;
+  border: 1px solid {PAL['border']} !important;
   border-radius: 14px !important;
 }}
-[data-baseweb="select"] > div > div {{
+[data-testid="stSelectbox"] [data-baseweb="select"] div,
+[data-testid="stSelectbox"] [data-baseweb="select"] span,
+[data-testid="stSelectbox"] [data-baseweb="select"] input {{
   background: transparent !important;
+  background-color: transparent !important;
   color: {PAL['text']} !important;
 }}
-[data-baseweb="select"] svg {{
+[data-testid="stSelectbox"] [data-baseweb="select"] svg {{
   fill: {PAL['text']} !important;
   color: {PAL['text']} !important;
 }}
@@ -397,8 +401,11 @@ h1, h2, h3, p, label, span, div {{
 [data-baseweb="popover"] li {{
   color: {PAL['text']} !important;
 }}
-textarea, input[type="text"], input[type="password"], input[type="number"] {{
+textarea, input[type="text"], input[type="password"], input[type="number"],
+[data-testid="stNumberInput"] > div > div,
+[data-testid="stNumberInput"] button {{
   background: {PAL['glass_strong']} !important;
+  background-color: {PAL['glass_strong']} !important;
   color: {PAL['text']} !important;
   border-color: {PAL['border']} !important;
   border-radius: 14px !important;

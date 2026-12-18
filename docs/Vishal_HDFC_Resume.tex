@@ -1,0 +1,176 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[pdftex,hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.10in}
+\addtolength{\topmargin}{-0.68in}
+\addtolength{\textheight}{1.30in}
+
+\urlstyle{rm}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0pt}
+
+\titleformat{\section}
+  {\scshape\raggedright\normalsize}
+  {}
+  {0em}
+  {}
+  [\color{black}\titlerule]
+
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+
+\newcommand{\resumeSubheading}[4]{
+  \item
+  \begin{tabular*}{0.98\textwidth}{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{#3} & \textit{#4}
+  \end{tabular*}
+  \vspace{0pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{
+  \begin{itemize}[leftmargin=0pt,label={},itemsep=1.5pt,topsep=0pt,parsep=0pt,partopsep=0pt]
+}
+\newcommand{\resumeSubHeadingListEnd}{
+  \end{itemize}
+  \vspace{-1pt}
+}
+\newcommand{\resumeItemListStart}{
+  \begin{itemize}[leftmargin=1.15em,label={--},itemsep=0.3pt,topsep=0.5pt,parsep=0pt,partopsep=0pt]
+}
+\newcommand{\resumeItemListEnd}{
+  \end{itemize}
+  \vspace{0.5pt}
+}
+\newcommand{\resumeSubItem}[2]{
+  \item\small{\textbf{#1}: #2}
+}
+
+\begin{document}
+
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{\Large Vishal Bhutekar} &
+  Email: \href{mailto:vishal.bhutekar1@gmail.com}{vishal.bhutekar1@gmail.com} \\
+  \href{https://vishalbhutekar.me}{Portfolio: vishalbhutekar.me} &
+  Mobile: +91 8261830043 \\
+  \href{https://github.com/vishal-bhutekar21}{Github: github.com/vishal-bhutekar21} &
+  \href{https://www.linkedin.com/in/vishal-bhutekar21/}{LinkedIn: vishal-bhutekar21}
+\end{tabular*}
+
+\section{Summary}
+\small{
+Software \& Agentic AI Developer (B.Tech CSE, \textbf{CGPA 8.47}) who has shipped apps to \textbf{25,000+ combined downloads} and built
+\textbf{LangGraph AI agents, Policy RAG pipelines, FastAPI backends}, and \textbf{AWS/Firebase} systems. Strong in
+\textbf{Python, Java, Kotlin, SQL, TypeScript, OOP, DSA, and System Design}. \textbf{IndiaSkills 2026 AIR 4}.
+}
+
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Government College of Engineering, Chhatrapati Sambhajinagar}
+    {Maharashtra, India}
+    {B.Tech -- Computer Science and Engineering; CGPA: 8.47 (Pursuing)}
+    {Aug 2024 -- June 2027}
+
+  \resumeSubheading
+    {Government Polytechnic, Ambad}
+    {Maharashtra, India}
+    {Diploma -- Computer Engineering; Percentage: 92.00}
+    {June 2021 -- June 2024}
+\resumeSubHeadingListEnd
+
+\section{Internship Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Trakbond}
+    {}
+    {AI Innovation and Mobile Intern}
+    {June 01, 2026 -- Present}
+
+  \resumeItemListStart
+    \item {Contributed to \href{https://play.google.com/store/apps/details?id=com.trakbond.trailx2}{Trakbond} (\textbf{15,000+ Android downloads}; \textbf{25,000+ combined}) and cut onboarding time by \textbf{68\% (25s to 8s)} using deep links and contextual permissions.}
+    \item {Implemented \textbf{PostHog and Firebase Analytics}, supported AI innovation research, and built \textbf{Maestro UI} automated test flows.}
+    \item {Managed \textbf{AWS deployments, CloudFront CDN}, and CI/CD pipelines for production releases.}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {AquilaEvents}
+    {Noida, India}
+    {Mobile App Developer Intern}
+    {March 01, 2026 -- May 01, 2026}
+
+  \resumeItemListStart
+    \item {Built reactive UIs for \href{https://play.google.com/store/apps/details?id=co.promotr.app}{Promotr} using \textbf{Jetpack Compose, Kotlin Flow, MVVM-Hilt}, Node.js, and Retrofit REST APIs, and published to the \textbf{Google Play Store}.}
+    \item {Built event registration and \textbf{SMS/push broadcasting} using \textbf{DynamoDB, S3, and FCM}, and managed containerized \textbf{AWS} backends.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Projects}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {ClaimDost -- Human-in-the-Loop Insurance Claims AI}
+    {\textbf{GitHub:} \href{https://github.com/vishal-bhutekar21/claimdost}{\textbf{claimdost}}}
+    {Agentic AI -- Python, LangGraph, FastAPI, Streamlit, SQLite}
+    {}
+
+  \resumeItemListStart
+    \item {Built a 6-node stateful \textbf{LangGraph} workflow that extracts PDF/PNG bills via local \textbf{OCR \& blur scoring}, checks policies/duplicates in \textbf{SQLite}, retrieves \textbf{Policy RAG} clauses, and computes deterministic INR payouts.}
+    \item {Implemented persistent \textbf{Human-in-the-Loop} gates (\texttt{interrupt()}/\texttt{SqliteSaver}) for high-value ($>$INR 25k) or blurry scans, pre-LLM \textbf{PII redaction} (Aadhaar/PAN/UPI), and prompt-injection blocking.}
+    \item {Built a 12-case automated evaluation suite achieving \textbf{100\% decision accuracy}, \textbf{INR 0 payout MAE}, \textbf{0 PII leaks}, and \textbf{100\% injection defense}, served via FastAPI and a Light/Dark UI.}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {Codes For Tomorrow Chat Backend}
+    {\textbf{GitHub:} \href{https://github.com/vishal-bhutekar21/codesfortomorrow-chat-backend}{\textbf{codesfortomorrow-chat-backend}}}
+    {Backend Service -- Node.js, TypeScript (Strict), PostgreSQL, Firestore, Vitest}
+    {}
+
+  \resumeItemListStart
+    \item {Engineered a multi-tenant chat backend with \textbf{PostgreSQL} relational persistence, \textbf{Firebase Firestore} real-time sync, and automated \textbf{Vitest} integration tests.}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {Campus Security (MyGECCS)}
+    {\textbf{Live:} \href{https://play.google.com/store/apps/details?id=com.geccs.campus}{\textbf{Play Store}}}
+    {Android Application -- Kotlin, Jetpack Compose, MVVM, Firebase}
+    {}
+
+  \resumeItemListStart
+    \item {Built a campus safety app used by \textbf{1,500+ daily active users}, using MVVM with real-time security alerts, location tagging, Firebase Auth, and Cloud Firestore.}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Skills}
+\resumeSubHeadingListStart
+  \resumeSubItem{Agentic AI \& Backend}{LangGraph, LangChain, Policy RAG, FastAPI, Streamlit, Pydantic, Local OCR, Node.js, Express.js, REST APIs}
+  \resumeSubItem{Languages}{Python, Java, Kotlin, SQL, TypeScript, JavaScript}
+  \resumeSubItem{Databases \& Cloud}{SQLite, PostgreSQL, MySQL, DynamoDB, Firebase (Firestore, Realtime DB, Auth, FCM), AWS (S3, CloudFront), Docker}
+  \resumeSubItem{Core \& Mobile}{OOP, DSA, DBMS, OS, System Design, Android SDK, Jetpack Compose, MVVM, Coroutines, Dagger Hilt, Room DB}
+\resumeSubHeadingListEnd
+
+\section{Achievements \& Leadership}
+\begin{itemize}[leftmargin=1.15em,label={$\bullet$},itemsep=0.3pt,topsep=0pt,parsep=0pt,partopsep=0pt]
+  \item {\textbf{IndiaSkills 2026:} Medallion of Excellence, AIR 4 (Nationals, Delhi); Gold Medalist, West Regionals \& MaharashtraSkills 2025-26.}
+  \item {\textbf{Hackathons:} 1st -- HackFusion'25 (SGGS Nanded); 1st -- Innovo (SSGMCE Shegaon); 2nd -- Wings (GECA).}
+  \item {\textbf{Leadership:} Android Coach (C-Cube Technical Club, GECA); Financial Secretary (GECA Cooperative Mess).}
+\end{itemize}
+
+\section{Certifications}
+\small{
+App Developer (GECA Events) \quad$\vert$\quad Android Developer (CodeFt Solutions) \quad$\vert$\quad Python Programmer (Udemy)
+}
+
+\end{document}
