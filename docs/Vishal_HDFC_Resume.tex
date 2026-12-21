@@ -15,8 +15,8 @@
 \addtolength{\oddsidemargin}{-0.55in}
 \addtolength{\evensidemargin}{-0.55in}
 \addtolength{\textwidth}{1.10in}
-\addtolength{\topmargin}{-0.68in}
-\addtolength{\textheight}{1.30in}
+\addtolength{\topmargin}{-0.72in}
+\addtolength{\textheight}{1.38in}
 
 \urlstyle{rm}
 \raggedbottom
@@ -30,7 +30,7 @@
   {}
   [\color{black}\titlerule]
 
-\titlespacing*{\section}{0pt}{4pt}{2pt}
+\titlespacing*{\section}{0pt}{3.5pt}{2pt}
 
 \newcommand{\resumeSubheading}[4]{
   \item
@@ -42,18 +42,18 @@
 }
 
 \newcommand{\resumeSubHeadingListStart}{
-  \begin{itemize}[leftmargin=0pt,label={},itemsep=1.5pt,topsep=0pt,parsep=0pt,partopsep=0pt]
+  \begin{itemize}[leftmargin=0pt,label={},itemsep=1.2pt,topsep=0pt,parsep=0pt,partopsep=0pt]
 }
 \newcommand{\resumeSubHeadingListEnd}{
   \end{itemize}
-  \vspace{-1pt}
+  \vspace{-1.2pt}
 }
 \newcommand{\resumeItemListStart}{
-  \begin{itemize}[leftmargin=1.15em,label={--},itemsep=0.3pt,topsep=0.5pt,parsep=0pt,partopsep=0pt]
+  \begin{itemize}[leftmargin=1.15em,label={--},itemsep=0.25pt,topsep=0.4pt,parsep=0pt,partopsep=0pt]
 }
 \newcommand{\resumeItemListEnd}{
   \end{itemize}
-  \vspace{0.5pt}
+  \vspace{0.35pt}
 }
 \newcommand{\resumeSubItem}[2]{
   \item\small{\textbf{#1}: #2}
@@ -129,27 +129,39 @@ Software \& Agentic AI Developer (B.Tech CSE, \textbf{CGPA 8.47}) who has shippe
   \resumeItemListStart
     \item {Built a 6-node stateful \textbf{LangGraph} workflow that extracts PDF/PNG bills via local \textbf{OCR \& blur scoring}, checks policies/duplicates in \textbf{SQLite}, retrieves \textbf{Policy RAG} clauses, and computes deterministic INR payouts.}
     \item {Implemented persistent \textbf{Human-in-the-Loop} gates (\texttt{interrupt()}/\texttt{SqliteSaver}) for high-value ($>$INR 25k) or blurry scans, pre-LLM \textbf{PII redaction} (Aadhaar/PAN/UPI), and prompt-injection blocking.}
-    \item {Built a 12-case automated evaluation suite achieving \textbf{100\% decision accuracy}, \textbf{INR 0 payout MAE}, \textbf{0 PII leaks}, and \textbf{100\% injection defense}, served via FastAPI and a Light/Dark UI.}
-  \resumeItemListEnd
-
-  \resumeSubheading
-    {Codes For Tomorrow Chat Backend}
-    {\textbf{GitHub:} \href{https://github.com/vishal-bhutekar21/codesfortomorrow-chat-backend}{\textbf{codesfortomorrow-chat-backend}}}
-    {Backend Service -- Node.js, TypeScript (Strict), PostgreSQL, Firestore, Vitest}
-    {}
-
-  \resumeItemListStart
-    \item {Engineered a multi-tenant chat backend with \textbf{PostgreSQL} relational persistence, \textbf{Firebase Firestore} real-time sync, and automated \textbf{Vitest} integration tests.}
+    \item {Built a 12-case evaluation suite achieving \textbf{100\% decision accuracy}, \textbf{INR 0 payout MAE}, \textbf{0 PII leaks}, and \textbf{100\% injection defense}, served via FastAPI and a Light/Dark UI.}
   \resumeItemListEnd
 
   \resumeSubheading
     {Campus Security (MyGECCS)}
-    {\textbf{Live:} \href{https://play.google.com/store/apps/details?id=com.geccs.campus}{\textbf{Play Store}}}
+    {\textbf{Live:} \href{https://play.google.com/store/apps/details?id=com.geccs.campus}{\textbf{Play Store}} $\vert$ \href{https://geccs-app.netlify.app/}{\textbf{Site}}}
     {Android Application -- Kotlin, Jetpack Compose, MVVM, Firebase}
     {}
 
   \resumeItemListStart
-    \item {Built a campus safety app used by \textbf{1,500+ daily active users}, using MVVM with real-time security alerts, location tagging, Firebase Auth, and Cloud Firestore.}
+    \item {Built a campus safety and event platform used by \textbf{1,500+ daily users} with student, guard, and admin role-based access.}
+    \item {Implemented digital \textbf{QR pass} registration, guard QR entry verification, and real-time campus security alerts on \textbf{Firebase}.}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {SGGSIE\&T -- Paperless College System}
+    {\textbf{GitHub:} \href{https://github.com/vishal-bhutekar21/SGGSIE-T-College-app}{\textbf{SGGSIE-T-College-app}}}
+    {Android Application -- Kotlin, Java, Firebase \quad (\textbf{Winner, HackFusion'25})}
+    {}
+
+  \resumeItemListStart
+    \item {Built a paperless campus platform in a 36-hour sprint enabling online student elections, public budget tracking, and approvals.}
+    \item {Integrated anonymous complaint handling with \textbf{AI-based vulgar-content detection} and encrypted student-faculty chat.}
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {ICAISDG 26 -- Conference Website}
+    {\textbf{Live:} \href{https://icai4sg26.geca.ac.in/}{\textbf{icai4sg26.geca.ac.in}}}
+    {Web Application -- HTML/CSS, Relational SQL}
+    {}
+
+  \resumeItemListStart
+    \item {Built the official International Conference on AI \& SDGs site with a registration module backed by relational schemas, CRUD, and SQL joins.}
   \resumeItemListEnd
 \resumeSubHeadingListEnd
 
@@ -162,7 +174,7 @@ Software \& Agentic AI Developer (B.Tech CSE, \textbf{CGPA 8.47}) who has shippe
 \resumeSubHeadingListEnd
 
 \section{Achievements \& Leadership}
-\begin{itemize}[leftmargin=1.15em,label={$\bullet$},itemsep=0.3pt,topsep=0pt,parsep=0pt,partopsep=0pt]
+\begin{itemize}[leftmargin=1.15em,label={$\bullet$},itemsep=0.25pt,topsep=0pt,parsep=0pt,partopsep=0pt]
   \item {\textbf{IndiaSkills 2026:} Medallion of Excellence, AIR 4 (Nationals, Delhi); Gold Medalist, West Regionals \& MaharashtraSkills 2025-26.}
   \item {\textbf{Hackathons:} 1st -- HackFusion'25 (SGGS Nanded); 1st -- Innovo (SSGMCE Shegaon); 2nd -- Wings (GECA).}
   \item {\textbf{Leadership:} Android Coach (C-Cube Technical Club, GECA); Financial Secretary (GECA Cooperative Mess).}
